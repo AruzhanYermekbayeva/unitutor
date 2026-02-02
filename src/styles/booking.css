@@ -1,0 +1,207 @@
+.booking-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #4169E1;
+  background-color: #f9f9f9;
+  min-height: 100vh;
+}
+
+.booking-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.booking-header h1 {
+  font-size: 1.8rem;
+  color: black;
+}
+
+.btn-back-link {
+  background: none;
+  border: none;
+  color: #4169E1;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.btn-back-link:hover {
+  color: #4169E1;
+}
+
+.tutor-mini-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 15px 20px;
+  margin-bottom: 25px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.tutor-mini-card h2 {
+  margin: 0;
+  font-size: 1.4rem;
+  color: #4169E1;
+}
+
+.tutor-mini-card p {
+  margin-top: 5px;
+  color: #555;
+  font-size: 1rem;
+}
+
+.booking-section {
+  margin-bottom: 25px;
+}
+
+.booking-section h3 {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+  color: black;
+}
+
+.date-scroll-container {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 5px;
+}
+
+.date-chip {
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  background-color: #fff;
+  color: #333;
+  cursor: pointer;
+  flex: 0 0 auto;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.date-chip.active {
+  background-color: #4169E1;
+  color: #fff;
+  border-color: #4169E1;
+}
+
+.date-chip:hover {
+  background-color: #e0e7ef;
+}
+
+.time-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.time-chip {
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  background-color: #fff;
+  color: #333;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.time-chip.active {
+  background-color: #4169E1;
+  color: #fff;
+  border-color: #4169E1;
+}
+
+.time-chip:hover {
+  background-color: #e0e7ef;
+}
+
+.details-box {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 15px 20px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  margin-bottom: 15px;
+}
+
+.detail-item {
+  margin-bottom: 12px;
+}
+
+.detail-item label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: black;
+}
+
+.value-text {
+  font-size: 1rem;
+  color: #333;
+}
+
+.value-text.price {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.btn-confirm-booking {
+  background-color: #4169E1;
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn-confirm-booking:hover:not(:disabled) {
+  background-color: #0f2a42;
+  transform: translateY(-1px);
+}
+
+.btn-confirm-booking:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.loader,
+.empty-msg {
+  color: #555;
+  font-style: italic;
+}
+
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 20px;
+  border-radius: 10px;
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 250px;
+  z-index: 1000;
+}
+
+.toast-success {
+  background-color: #16a34a; 
+}
+
+.toast-error {
+  background-color: #ef4444;
+}
+
+.toast-close {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 1.2rem;
+  margin-left: 10px;
+  cursor: pointer;
+}
