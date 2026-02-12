@@ -61,7 +61,7 @@ router.post('/', authMiddleware, async (req, res) => {
       return res.status(404).json({ message: 'Tutor not found' });
     }
 
-    const price = (tutor.pricePerHour / 60) * Number(duration);
+    const price = Math.round((tutor.pricePerHour / 60) * Number(duration) * 100) / 100;
     console.log('Price:', price, 'Price per hour:', tutor.pricePerHour);
 
     const allSchedule = await Schedule.find({

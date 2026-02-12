@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import '../styles/booking.css';
+import { formatPrice } from '../utils/formatPrice';
 
 const API_URL = 'http://localhost:5000/api';
 
@@ -175,7 +176,7 @@ export default function Booking() {
         <div className="tutor-mini-card">
           <h2>{tutor.name}</h2>
           <p>
-            {tutor.subject} • <strong>{tutor.pricePerHour} ₸/hr</strong>
+            {tutor.subject} • <strong>{formatPrice(tutor.pricePerHour)} ₸/hr</strong>
           </p>
         </div>
       )}
@@ -243,7 +244,7 @@ export default function Booking() {
             <div className="detail-item">
               <label>Total Price</label>
               <div className="value-text price">
-                {tutor ? Math.round(tutor.pricePerHour * (duration / 60)) : 0} ₸
+                {formatPrice(tutor ? tutor.pricePerHour * (duration / 60) : 0)} ₸
               </div>
             </div>
           </div>

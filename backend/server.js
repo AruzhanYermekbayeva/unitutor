@@ -14,6 +14,7 @@ app.use('/api/sessions', require('./routes/sessions'));
 app.use('/api/payments', require('./routes/payments'));
 app.use('/api/profile', require('./routes/profile'));
 app.use('/api/schedule', require('./routes/schedule'));
+app.use('/api/reviews', require('./routes/reviews'));
 
 const start = async () => {
   await connectDB();

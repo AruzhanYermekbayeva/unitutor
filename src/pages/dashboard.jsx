@@ -1,6 +1,10 @@
 import React, { useEffect, useState, useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import '../styles/dashboard.css';
+import '../styles/reviews.css';
+import ReviewForm from '../components/ReviewForm';
+import ReviewsList from '../components/ReviewsList';
+import { formatPrice, formatPriceWithCurrency } from '../utils/formatPrice';
 
 export default function Dashboard() {
   const navigate = useNavigate();
@@ -9,6 +13,8 @@ export default function Dashboard() {
   const [tutors, setTutors] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [selectedSessionForReview, setSelectedSessionForReview] = useState(null);
+  const [selectedTutorForReviews, setSelectedTutorForReviews] = useState(null);
 
   const [searchQuery, setSearchQuery] = useState('');
   const [filteredTutors, setFilteredTutors] = useState([]);
@@ -128,7 +134,7 @@ export default function Dashboard() {
         {sessions.length > 0 && (
   <section className="recent-sessions">
     <div className="section-head">
-      <h2>Recent Sessions</h2>
+      <h2>Sessions</h2>
       <Link to="/sessions" className="view-all-link">
         View all sessions →
       </Link>
@@ -141,7 +147,7 @@ export default function Dashboard() {
           
           <div className="card-content">
             <div className="session-tutor">
-              {s.tutorName || 'Tutor'}
+              {s.tutorId?.name || s.tutorName || 'Tutor'}
               <span className="session-subject">· {s.subject || 'Subject'}</span>
             </div>
 
@@ -153,11 +159,20 @@ export default function Dashboard() {
 
             <div className="session-bottom">
               <div className="session-price">
-                {s.price || 0} ₸
+                {formatPriceWithCurrency(s.price || 0)}
               </div>
               <span className={`session-status ${s.status || 'upcoming'}`}>
                 {s.status ? s.status.charAt(0).toUpperCase() + s.status.slice(1) : 'Upcoming'}
               </span>
+              {s.status === 'completed' && !s.reviewed && (
+                <button 
+                  onClick={() => setSelectedSessionForReview(s)}
+                  className="review-btn"
+                  title="Leave a review for this session"
+                >
+                  ⭐ Review
+                </button>
+              )}
             </div>
           </div>
         </div>
@@ -206,18 +221,66 @@ export default function Dashboard() {
                   </div>
 
                   <div className="tutor-price">
-                    {t.pricePerHour ? `${t.pricePerHour} ₸/hr` : 'Price on request'}
+                    {t.pricePerHour ? `${formatPrice(t.pricePerHour)} ₸/hr` : 'Price on request'}
                   </div>
 
-                  <Link to={`/booking/${t._id}`} className="book-button">
-                    Book Session
-                  </Link>
+                  <div className="tutor-actions">
+                    <button 
+                      onClick={() => setSelectedTutorForReviews(t)}
+                      className="view-reviews-btn"
+                      title="View tutor's reviews"
+                    >
+                      📋 Reviews
+                    </button>
+                    <Link to={`/booking/${t._id}`} className="book-button">
+                      Book Session
+                    </Link>
+                  </div>
                 </div>
               ))}
             </div>
           )}
         </section>
       </main>
+
+      {/* Review Modal */}
+      {selectedSessionForReview && (
+        <div className="modal-overlay" onClick={() => setSelectedSessionForReview(null)}>
+          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+            <button 
+              className="modal-close"
+              onClick={() => setSelectedSessionForReview(null)}
+            >
+              ✕
+            </button>
+            <h2>Leave a Review for {selectedSessionForReview.tutorId?.name || selectedSessionForReview.tutorName || 'Tutor'}</h2>
+            <ReviewForm 
+              sessionId={selectedSessionForReview._id}
+              tutorId={selectedSessionForReview.tutorId?._id || selectedSessionForReview.tutorId}
+              onReviewSubmitted={() => {
+                setSelectedSessionForReview(null);
+                // Optionally reload sessions to show review status
+              }}
+            />
+          </div>
+        </div>
+      )}
+
+      {/* View Tutor Reviews Modal */}
+      {selectedTutorForReviews && (
+        <div className="modal-overlay" onClick={() => setSelectedTutorForReviews(null)}>
+          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+            <button 
+              className="modal-close"
+              onClick={() => setSelectedTutorForReviews(null)}
+            >
+              ✕
+            </button>
+            <h2>Reviews for {selectedTutorForReviews.name}</h2>
+            <ReviewsList tutorId={selectedTutorForReviews._id} />
+          </div>
+        </div>
+      )}
     </div>
   );
 }

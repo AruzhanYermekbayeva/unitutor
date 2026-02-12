@@ -1,6 +1,9 @@
 import React, { useEffect, useMemo, useState, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import '../styles/tutor-dashboard.css';
+import '../styles/reviews.css';
+import ReviewsList from '../components/ReviewsList';
+import { formatPrice, formatPriceWithCurrency } from '../utils/formatPrice';
 
 const API_URL = 'http://localhost:5000/api';
 
@@ -409,7 +412,7 @@ const saveProfile = async () => {
           <div className="stat-label">Completed</div>
         </div>
         <div className="stat-card earnings">
-          <div className="stat-number">{stats.totalEarnings} ₸</div>
+          <div className="stat-number">{formatPrice(stats.totalEarnings)} ₸</div>
           <div className="stat-label">Total Earnings</div>
         </div>
       </div>
@@ -426,6 +429,12 @@ const saveProfile = async () => {
           className={`tab-btn ${activeTab === 'schedule' ? 'active' : ''}`}
         >
           Schedule ({schedule.length})
+        </button>
+        <button
+          onClick={() => setActiveTab('reviews')}
+          className={`tab-btn ${activeTab === 'reviews' ? 'active' : ''}`}
+        >
+          Reviews
         </button>
         <button
           onClick={() => setActiveTab('profile')}
@@ -505,7 +514,7 @@ const saveProfile = async () => {
                         <div>
                           <div className="detail-label">Price</div>
                           <div className="detail-value price">
-                            💰 {session.price} ₸
+                            💰 {formatPriceWithCurrency(session.price)}
                           </div>
                         </div>
                       </div>
@@ -684,6 +693,13 @@ const saveProfile = async () => {
           </section>
         )}
 
+        {activeTab === 'reviews' && (
+          <section className="reviews-section">
+            <h2>Your Reviews</h2>
+            {user && <ReviewsList tutorId={user._id} />}
+          </section>
+        )}
+
         {activeTab === 'profile' && (
           <section className="profile-section">
             <h2>Tutor Profile</h2>
@@ -774,7 +790,7 @@ const saveProfile = async () => {
 
                   <div className="info-item">
                     <div className="info-label">Price per Hour</div>
-                    <div className="info-value price">{user.pricePerHour || '0'} ₸</div>
+                    <div className="info-value price">{formatPrice(user.pricePerHour || '0')} ₸</div>
                   </div>
 
                   <div className="info-item">
