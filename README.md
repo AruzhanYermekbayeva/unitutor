@@ -1,16 +1,78 @@
-# React + Vite
+# UniTutor
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Student-to-student tutoring platform. Students offer tutoring sessions in subjects they know and find tutors among peers. Communication happens via Telegram.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Student and tutor profiles with subjects and bio
+- Tutor search and discovery
+- Session booking with date, time, and duration
+- Reviews and ratings
+- JWT-based authentication
+- Role-based access (student / tutor)
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Layer | Stack |
+|---|---|
+| Frontend | React 19, React Router, Vite |
+| Backend | Node.js, Express |
+| Database | MongoDB, Mongoose |
+| Auth | JWT, bcrypt |
 
-## Expanding the ESLint configuration
+## Project Structure
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```
+├── backend/
+│   ├── config/db.js          # MongoDB connection
+│   ├── middleware/
+│   │   └── authMiddleware.js # JWT verification
+│   ├── models/
+│   │   ├── User.js           # User model (student/tutor)
+│   │   ├── Session.js        # Booking model
+│   │   ├── Schedule.js       # Tutor availability
+│   │   └── Payment.js        # Payment records
+│   ├── routes/
+│   │   ├── auth.js           # Register / login
+│   │   ├── sessions.js       # Booking management
+│   │   ├── profile.js        # Profile CRUD
+│   │   ├── schedule.js       # Availability
+│   │   └── payments.js       # Payment routes
+│   └── server.js             # Entry point
+└── src/
+    └── pages/
+        ├── landing.jsx
+        ├── login.jsx
+        ├── register.jsx
+        ├── dashboard.jsx
+        ├── tutor-dashboard.jsx
+        ├── profile.jsx
+        └── booking.jsx
+```
+
+## Getting Started
+
+**Backend:**
+```bash
+cd backend
+npm install
+```
+
+Create `backend/.env`:
+```
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_jwt_secret
+PORT=5000
+```
+
+```bash
+npm start
+```
+
+**Frontend:**
+```bash
+npm install
+npm run dev
+```
+
+Open `http://localhost:5173`
